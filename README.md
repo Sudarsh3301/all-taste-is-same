@@ -1,74 +1,112 @@
 # All taste is the same
 
-**One choice in one domain tells you about every other domain.** Read through a frozen AI
-model, a film you loved, a book you own and a shirt you picked are points in one shared
-space. Measure each point relative to its own domain, and a person's taste moves between
-domains, including domains that people would never connect. No data about the person in
-the target domain is needed.
+A film you rate, a book you keep and a shirt you buy are read by a language model into one
+shared space. My claim: a single choice of item X in domain Y predicts choices in other
+domains, including domains that a person would never link to Y. The transfer needs no data
+about you in the target domain. It needs one step: read every item relative to its own
+domain.
 
 ![My film taste, in a galaxy of 29,716 books](showcase/my_taste_galaxy.png)
 
-The AI saw only my films. 55% of the books on my real shelf land in its top quarter of
-29,716 books (25% by chance).
+The model saw 85 films that I rated highly and nothing about my reading. 55% of the books I
+own land in its top quarter of 29,716 books, against 25% by chance.
 
-## The thesis
+## The idea
 
-AI models trained on different data are converging on one shared picture of the world (the
-Platonic Representation Hypothesis). Human taste is part of that picture. So a single data
-point, item X in domain Y, carries information far beyond Y: a transformation in the shared
-representation carries it to other domains, also to domains that are not linked from a
-human point of view.
+Huh et al. (2024) argue that models trained on different data and modalities are converging
+on one statistical picture of the world, the Platonic Representation Hypothesis. They tested
+images and text. I test human taste.
 
-The key is relative position. Raw positions of books and films sit apart; the relations
-among items are shared. Read each item relative to what its own domain offers, and one
-person's choices become comparable across all domains.
+If taste is part of that picture, a person's choices are positions in a space that every
+domain shares. Raw positions differ between domains: books sit in one region of the space,
+films in another. The relations among items are what the domains share. So I measure each
+item as a percentile among the items of its own domain, the way you would say "bold for a
+saree" or "dark for a novel". After that step, a position learned from one domain can be read
+in any other.
 
-## What the results show
+This matches the critique of Gröger et al. (2026): across models, local neighbourhoods
+converge while global geometry does not. In my data the same holds across domains of taste.
 
-| Claim | Result |
-|---|---|
-| Text knows taste | From a film's description alone, a frozen LLM finds its real audience among 40 equally popular films: 53% with Qwen3-1.7B, 75% with Gemma 4 12B (guessing: 2.5%; genre, year and popularity: 23%) |
-| The structure is shared, without any fitted map | Gemma 4 12B's neighbourhoods of films agree with viewers' taste neighbourhoods 58 times more than chance, more than genre and year do. Books and films share their neighbourhood structure at 16 times chance |
-| Relative reading moves taste across domains | Matching a book to its film adaptation: 54% -> 71% of 40 after each domain is read relative to itself |
-| It works for a real person | My 85 liked films rank the books I own above other books 85 times out of 100. A random film fan's taste: 44 |
-| It serves the people that recommenders fail | For the most niche fifth of 5,028 users (books -> films), the route finds more than twice as many of their films as a bestseller list, and beats a recommender trained on 20,000 users who rated both (Recall@20 0.0140 vs 0.0120). It uses no such users at all |
-| Bigger models know taste better | Same pipeline: Qwen3-0.6B -> 1.7B raises the shelf score from 79 to 85 out of 100 |
+## Evidence
 
-![A bigger AI matches people's film taste better](showcase/bigger_ai.png)
+### A language model already holds film taste
 
-## How it works
+From a film's text alone, its hidden states
+find the film with the same audience out of 40 equally popular films 53% of the time
+(Qwen3-1.7B). Audiences come from 10 million Letterboxd ratings that the model never saw.
+Gemma 4 12B reaches 75% on a 6,000-film subset where Qwen3-1.7B scores 52%.
 
-1. **Read every item with a frozen LLM.** Qwen3-1.7B, layer 22, mean of the token states.
-2. **Read each item relative to its own domain.** PCA to 128 dimensions, then each dimension
-   as a percentile among the items of the same domain.
-3. **A person is the mean of what they chose.** Rank any other domain by cosine similarity.
+![From text alone, a language model picks the film with the same audience](showcase/text_reads_taste.png)
 
-No user data is used to fit any step.
+### The structure is shared, with no fitted map
 
-## Next
+Gemma 4 12B's ten nearest films agree with
+the ten nearest films by audience 58 times more often than chance, more than genre and year
+do. Book texts and film texts share their neighbourhoods at 16 times chance. Reading each
+domain relative to itself raises book-to-film adaptation matching from 54% to 71% (1 of 40).
 
-The links tested so far are between media. Next: distant pairs from the same 12 Amazon
-categories (books -> clothing, books -> beauty, films -> beauty), against a need-driven
-control (books -> grocery). The thesis predicts transfer where people express themselves,
-and none where they only meet needs.
+### It serves the people that recommenders fail
+
+For the most niche fifth of 5,028 Amazon
+users, the route works from up to 10 liked books and ranks 14,812 films. It finds more than
+twice as many of their films as a bestseller list, and more than EASE, a recommender trained
+on 20,000 people who rated both books and films. The route uses none of those people.
+
+![For niche readers, meaning beats overlap](showcase/niche_vs_ease.png)
+
+### It works for one real person, and it is specific to me
+
+My liked films rank a book I own
+above a random catalogue book 85 times out of 100. A random film fan's profile scores 44.
+
+### Larger models do it better
+
+With the same pipeline, Qwen3-0.6B scores 79 out of 100 on my
+shelf and Qwen3-1.7B scores 85.
+
+## Method
+
+1. Encode every item's text with a frozen language model: Qwen3-1.7B, layer 22, mean of the
+   token states.
+2. Reduce to 128 dimensions with PCA. Convert each dimension to a percentile within the item's
+   own domain.
+3. A person is the mean of the items they chose. Rank any other domain by cosine similarity.
+
+No user data is fitted at any step.
+
+## Next: domains a person would not connect
+
+So far the tested domains are media: books and films. The same Amazon users bought in 12
+categories, so the next test uses pairs with no obvious link: books to clothing, books to
+beauty, films to beauty. Need-driven categories such as grocery serve as the control. The
+thesis predicts transfer where people express taste, and little where they buy to meet a need.
 
 ## Repository
 
-| Path | What |
+| Path | Contents |
 |---|---|
-| `docs/research/` | All notes and results; start with `README.md`, then `2026-12-05-prh-lens.md` and `2026-12-03-niche-route-architecture.md` |
+| `docs/research/` | Every experiment, with numbers and dates. Start at `README.md`, then `2026-12-05-prh-lens.md` |
 | `scripts/` | All experiments; run from the repo root |
-| `showcase/` | Figures and the scripts that render them |
-| `rerate.py` | Streamlit app for blind re-rating of your own Letterboxd films |
+| `showcase/` | The figures and the scripts that draw them |
+| `rerate.py` | Streamlit app to re-rate your own Letterboxd films blind |
 
 ```
 pip install -r requirements-research.txt   # install torch with CUDA separately
-python scripts/arch_upgrades.py 128        # the route on niche users and on a personal library
-python scripts/prh_alignment.py            # map-free alignment tests
+python scripts/arch_upgrades.py 128        # niche users and the personal shelf
+python scripts/prh_alignment.py            # neighbourhood agreement, no fitted map
 ```
 
-Datasets (not in the repo): Letterboxd 10M ratings, MovieLens 32M, Amazon Reviews 2023
-(non-commercial research use). Tested on an RTX 3050 (6 GB).
+Data, not included: Letterboxd 10M ratings, MovieLens 32M, Amazon Reviews 2023 (research
+use). Runs on an RTX 3050 with 6 GB.
 
-Proof of concept · 1 behaviour dataset per domain, 3 models, 1 personal library · Method and
-all numbers: [`docs/research`](docs/research/README.md)
+## References
+
+- Huh, Cheung, Wang and Isola. The Platonic Representation Hypothesis. ICML 2024.
+  [arXiv 2405.07987](https://arxiv.org/abs/2405.07987)
+- Gröger, Wen and Brbić. Revisiting the Platonic Representation Hypothesis: An Aristotelian
+  View. ICML 2026. [arXiv 2602.14486](https://arxiv.org/abs/2602.14486)
+- Koepke, Zverev, Ginosar and Efros. Back into Plato's Cave. 2026.
+  [arXiv 2604.18572](https://arxiv.org/abs/2604.18572)
+- Steck. Embarrassingly Shallow Autoencoders for Sparse Data (EASE). WWW 2019.
+
+Proof of concept: 1 behaviour dataset per domain, 3 models, 1 personal library.

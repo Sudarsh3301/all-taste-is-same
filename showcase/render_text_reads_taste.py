@@ -1,5 +1,5 @@
-"""Plain-words scale chart. Values: llm_key_qwen3-1.7b.json / -0.6b.json (e1 mean|title, best layer
-film_orth) and baselines.metadata.film_orth; chance = 1/40."""
+"""Text -> film taste chart. Values: llm_key_qwen3-1.7b.json / -0.6b.json (e1 mean|title, best layer
+film_orth) and baselines.metadata.film_orth; chance = 1/40. Same films and split for every bar."""
 from pathlib import Path
 
 import matplotlib
@@ -10,11 +10,11 @@ from matplotlib import font_manager
 for f in Path("/usr/share/fonts/opentype/inter").glob("Inter-*.otf"):
     font_manager.fontManager.addfont(str(f))
 plt.rcParams.update({"font.family": "Inter"})
-BG, TXT, TXT2, GRID = "#0f1115", "#efefef", "#9c9c9c", "#2c3038"
+BG, TXT, TXT2 = "#0f1115", "#efefef", "#9c9c9c"
 BLUE, GRAY = "#338ced", "#6b707a"
 
-rows = [("Bigger AI (Qwen3-1.7B)", 0.526, BLUE, 1.0), ("Smaller AI (Qwen3-0.6B)", 0.423, BLUE, 0.55),
-        ("Genre, year and popularity", 0.228, GRAY, 1.0), ("Guessing", 0.025, GRAY, 0.6)]
+rows = [("Qwen3-1.7B, layer 22", 0.526, BLUE, 1.0), ("Qwen3-0.6B, layer 28", 0.423, BLUE, 0.55),
+        ("Genre, year and popularity", 0.228, GRAY, 1.0), ("Chance", 0.025, GRAY, 0.6)]
 fig, ax = plt.subplots(figsize=(12, 5.4), dpi=150, facecolor=BG)
 fig.subplots_adjust(left=0.24, right=0.93, top=0.72, bottom=0.14)
 ax.set_facecolor(BG)
@@ -29,10 +29,10 @@ ax.set_yticks(y, [r[0] for r in rows], fontsize=13, color=TXT)
 ax.set_xlim(0, 0.62)
 ax.set_xticks([])
 ax.tick_params(length=0)
-ax.set_title("A bigger AI matches people's film taste better", loc="left", x=-0.31, fontsize=20,
-             fontweight="semibold", pad=58, color=TXT)
-ax.text(-0.31, 1.1, "Shown only a film's description, can the AI pick which of 40 equally popular films has the same fans?",
+ax.set_title("A language model's reading of a film predicts who watches it", loc="left", x=-0.31,
+             fontsize=20, fontweight="semibold", pad=58, color=TXT)
+ax.text(-0.31, 1.1, "From the film's text alone, pick the film with the same audience out of 40 equally popular films.",
         transform=ax.transAxes, fontsize=12.5, color=TXT2)
-ax.text(-0.31, -0.16, "Tested on films it had not seen. Genre, year and popularity = the same test with no AI.",
+ax.text(-0.31, -0.16, "Audiences come from 10M Letterboxd ratings. Films held out from fitting. The models were never trained on ratings.",
         transform=ax.transAxes, fontsize=11, color=TXT2)
-fig.savefig(Path(__file__).with_name("bigger_ai.png"), facecolor=BG)
+fig.savefig(Path(__file__).with_name("text_reads_taste.png"), facecolor=BG)

@@ -22,7 +22,8 @@ Notes:
 | File | Use | Data |
 |---|---|---|
 | `my_taste_galaxy.png` | Hero image. 29,716 books around "me"; distance = the AI's rank for the book among books of the same popularity decile; wedge = nearest of my 4 film-taste clusters. 55% of my 100 owned books (adaptations removed) sit inside the top-quarter ring, 25% by chance | `scripts/showcase_3d.py` → `data/results/showcase_3d.npz`; `render_stills.py` |
-| `bigger_ai.png` | Held-out films, 1-of-40 (popularity-matched): Qwen3-1.7B 53%, Qwen3-0.6B 42%, genre/year/popularity 23%, guessing 2.5% | `llm_key_qwen3-*.json` (best layer, mean pooling, title text) |
+| `text_reads_taste.png` | Held-out films, 1-of-40 (popularity-matched): Qwen3-1.7B layer 22 53%, Qwen3-0.6B layer 28 42%, genre/year/popularity 23%, chance 2.5% | `llm_key_qwen3-*.json` (best layer, mean pooling, title text); `render_text_reads_taste.py` |
+| `niche_vs_ease.png` | Most niche fifth of 5,028 Amazon users, books -> films, Recall@20: meaning route (per-domain centre + scale, 0 shared users) 1.4%, EASE (~20,000 shared users) 1.2%, popularity 0.6%; paired difference +0.2 points (95% CI +0.03 to +0.37) | `q5_upgrades.json`, `q5_ease.json`, per-user `.npz`; `render_niche_vs_ease.py` |
 | `evidence/two_maps.mp4`, `.gif` | For the "how it was tested" page only. Readers saw the left (AI) map as still mixed after the rotation: region means match, single films only loosely (3D: 45% nearest own region; shuffled 19%; taste vs itself 76%) | `showcase_3d.npz`; `render_maps_anim.py` |
 
 Not for public posts: `rotation_lock.*`, `stills/convergence_draft.png` (the right panel shows the taste
