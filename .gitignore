@@ -1,0 +1,17 @@
+# private data and large downloads
+data/
+user_*/
+my_taste/
+__pycache__/
+
+# personal notes (private)
+docs/research/2026-12-03-kafka01-*.md
+# session notes
+CLAUDE.md
+# showcase drafts not meant for public posts
+showcase/rotation_lock.*
+showcase/stills/convergence_draft.png
+showcase/remove_the_cheats.png
+showcase/bookshelf.png
+# personal book list (private)
+Book collection.md
