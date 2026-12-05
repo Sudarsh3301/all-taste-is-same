@@ -1,10 +1,9 @@
 # All taste is the same
 
-**A language model can carry your taste from one domain to another, with no data about you in
-the new one.**
+**The films I love picked the books on my shelf. The model never saw the shelf.**
 
-I gave an off-the-shelf language model the films I liked. Without seeing my bookshelf, it ranked a
-book I own above a random book 85 times out of 100. I call this the LLM taste match. With it, a
+I gave an off-the-shelf language model the films I liked, and it ranked a book I own above a random
+book 85 times out of 100. I call this the LLM taste match. With it, a
 store could personalise a new category on your first visit, from taste you already show somewhere
 else.
 
@@ -42,11 +41,7 @@ Proof of concept · books and films so far · [How it was tested](docs/research/
 
 ---
 
-## The thesis
-
-One choice of an item in one domain carries information about a person's choices in other
-domains, including domains that people do not link to it. The information moves through a shared
-representation that language models already hold.
+## Why it works
 
 Huh et al. (2024) argue that models trained on different data and modalities converge on one
 statistical picture of the world, the Platonic Representation Hypothesis. They tested images and
@@ -57,6 +52,9 @@ compared. The relations among items are what the domains share. So every item is
 its own domain, the way you would say "bold for a saree" or "dark for a novel". After that step, a
 person's position in one domain can be read in another. Gröger et al. (2026) find the same pattern
 across models: local neighbourhoods converge while global geometry does not.
+
+So a film you love says something about the books you keep. If the same holds further out, it
+also says something about the shirt you pick or the perfume you wear.
 
 ## More evidence
 
@@ -92,8 +90,8 @@ measure what the model's reading holds.
 
 The same Amazon users bought in 12 categories. The next test uses pairs with no obvious link:
 books to clothing, books to beauty, films to beauty. Need-driven categories such as grocery are
-the control. The thesis predicts transfer where people express taste, and little where they buy to
-meet a need.
+the control. If taste is shared, transfer should show up where people express themselves, and fade
+where they buy to meet a need.
 
 ## Repository
 
