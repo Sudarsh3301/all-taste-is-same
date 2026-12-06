@@ -1,6 +1,6 @@
 # All Taste Is the Same
 
-**A language model predicts the books a person owns from the films they like.**
+**I have a hypothesis that Taste lives in this  shared high dimensional space of the world that DL models learn, but the trasnformation to take the taste of say books into finding what kinda films you like requires a trasfornation or rotation in the hyperplane.**
 
 ## The idea
 
