@@ -4,7 +4,7 @@ Values, all from data/results/:
   shelf      arch_upgrades_128_256_2048.json rank@128: library_auc 0.853
   text       llm_key_qwen3-1.7b.json / -0.6b.json, e1 mean|title layer 22 film_ridge 0.641 / 0.565;
              baselines.metadata.film_ridge 0.378; chance 1/40. Same films, split and map for every bar.
-  niche      q5_upgrades.json domwhiten 0.0140; q5_ease.json EASE 0.0120, popularity 0.0060;
+  niche      arch_upgrades_128_256_2048.json rank@128 0.0141 (same setup as the shelf); q5_ease.json EASE 0.0120, popularity 0.0060;
              paired difference from the per-user .npz files, 2,000 bootstraps: +0.0003 to +0.0037.
 Run: python showcase/render_readme_charts.py  (needs matplotlib and the Inter font)
 """
@@ -30,18 +30,18 @@ CHARTS = {
         rows=[("My film taste", 85, "accent"), ("Coin flip", 50, "ref2")],
         xmax=100, fmt=lambda v: f"{v:.0f}", left=0.2, h=3.4),
     "text_reads_taste": dict(
-        sub="Pick the film with the same audience out of 40 equally popular films, from each film's description.",
-        foot="Audiences from 10M Letterboxd ratings. One linear map per row, fitted on 8,000 films, tested on 2,000 others. Both models at layer 22.",
-        rows=[("Qwen3-1.7B", 0.641, "accent"), ("Qwen3-0.6B", 0.565, "ref"),
+        sub="Pick the film with the same fans out of 40 equally popular films, from each film's title and description.",
+        foot="Fans from 10M Letterboxd ratings. One linear map per row, fitted on 8,000 films, tested on 2,000 others. Both models at layer 22.",
+        rows=[("Qwen3-1.7B", 0.641, "accent"), ("Qwen3-0.6B", 0.565, "ref"), ("Qwen3-1.7B, no title", 0.367, "ref"),
               ("Genre, year and popularity", 0.378, "ref"), ("Chance", 0.025, "ref2")],
-        xmax=0.75, fmt=lambda v: f"{v * 100:.1f}%" if v < 0.05 else f"{v * 100:.0f}%", left=0.25, h=4.4),
+        xmax=0.75, fmt=lambda v: f"{v * 100:.1f}%" if v < 0.05 else f"{v * 100:.0f}%", left=0.25, h=4.9),
     "niche_vs_ease": dict(
         sub="From up to 10 books a person liked, rank 14,812 films. Share of their liked films found in the top 20.",
-        foot="5,028 Amazon users whose liked films are least popular. Ahead of EASE on the same users by 0.2 points (95% CI 0.03 to 0.37).",
-        rows=[("LLM taste match\nno shared customers", 0.0140, "accent"),
+        foot="5,028 Amazon users whose liked films are least popular. A random guess gets 20 of 14,812 films, so it finds 0.14%.",
+        rows=[("LLM taste match\nno shared customers", 0.0141, "accent"),
               ("EASE, a trained recommender\n~20,000 shared customers", 0.0120, "ref"),
-              ("Bestseller list", 0.0060, "ref2")],
-        xmax=0.0165, fmt=lambda v: f"{v * 100:.1f}%", left=0.31, h=4.4),
+              ("Bestseller list", 0.0060, "ref2"), ("Random guess", 20 / 14812, "ref2")],
+        xmax=0.0165, fmt=lambda v: f"{v * 100:.2f}%" if v < 0.002 else f"{v * 100:.1f}%", left=0.31, h=4.4),
 }
 
 for name, c in CHARTS.items():
