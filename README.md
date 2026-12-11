@@ -1,28 +1,26 @@
 # All Taste Is the Same
 
-**I have a hypothesis that Taste lives in this  shared high dimensional space of the world that DL models learn, but the trasnformation to take the taste of say books into finding what kinda films you like requires a trasfornation or rotation in the hyperplane.**
+** Expanding on Plato's Key hypothesis that Taste lives in this sort of shared high dimensional space , but the trasnformation to take the taste of say books into finding what kinda films you like requires a trasfornation or rotation in the hyperplane.**
 
 ## The idea
 
 Imagine a friend who dresses simply. You take them to buy a wedding outfit. You have never seen them buy wedding clothes, but you can still guess: they will probably choose one of the simpler outfits in the shop.
 
-You do not compare wedding clothes with everyday clothes. You ask where each choice sits among the other options in its own shop. Your friend picks from the quiet end of every shop.
+You do not compare wedding clothes with everyday clothes. You ask where each choice sits among the other options in its own shop. Your friend picks from the quiet end of every shop. This is a more bare bones analogy given data when passed through deep neural nets latent spaces can yield more detailed and nuance then statndard hand coded logic i.e the bitter lesson . 
 
-> **The hypothesis: taste belongs to the person, not to the product. If you know where someone's choices sit in one category, you can predict where they sit in another.**
+> **Standard Recommendation Systems ground excessively on product category or genre, not to the taste that leads the user to buy it. If you know where someone's choices sit in one category, you can predict where they sit or influences in another.**
 
-If this is true, a store could personalise a new category from a customer's first visit, using what they chose somewhere else. It would need no shared customers and no training on user data.
-
-The title of this project is the hypothesis, not the result. The results below test it on films and books.
+If this is true, a store could personalise a new category from a customer's first visit, using what they chose somewhere else , a "taste passport" of sorts. It would need no shared customers and no training on user data.
 
 ## How it works, in one paragraph
 
-A language model builds an internal map of everything it reads. In this README that map is called the **representation space**. Each item becomes a list of numbers, and items with similar meaning get similar lists. The method places a person's films in that space, measures each item only against the other items in its own category, and then looks for the books that sit in the same relative position.
+A language model builds an internal map of everything it reads. that map is called the **representation space**. Each item becomes a vector, hence taste becomes a *specific* direction to query against in any given catalogue of products regardless of category . For example this method places a person's films in that space, measures each item only against the other items in its own category, and then looks for the books that sit in the same relative position.
 
 ## What I tested
 
 ### 1. My bookshelf, predicted from my films
 
-I gave the method the 85 films I rated 4 or 5 stars. It never saw my bookshelf. It ranked 30,000 books, and I own 111 of them. In **85 of 100** pairs of a book I own and a random book, it ranked my book higher. A coin flip gets 50.
+I gave the method the 85 films I rated 4 or 5 stars. It never saw my bookshelf. It ranked 30,000 books, and I own only 111 of them. In **85 of 100** pairs of a book I own and a random book, it ranked my book higher.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="showcase/shelf_scoreboard-dark.png">
@@ -31,7 +29,7 @@ I gave the method the 85 films I rated 4 or 5 stars. It never saw my bookshelf. 
 
 The result is about my taste, not about popularity or about liking films in general. When the book I own is compared only with books of the same popularity, the score is 84. Sets of 85 random films score 44. Some of my books are the source books of films I liked, which is the easy case (see the limits below).
 
-### 2. For readers with unusual taste, it matches a trained recommender without any shared customers
+### 2. For readers with unusual taste, it matches a trained recommendation system model without any shared customers
 
 This test is hard. I took the 5,028 of 25,144 Amazon readers whose liked films are the least popular. From up to 10 books each reader liked, the method ranked 14,812 films and kept the top 20. A random guess puts about 0.14% of a reader's liked films in those 20 slots.
 
@@ -42,7 +40,7 @@ The method puts **1.4%** there: 10 times a random guess and 2.3 times a bestsell
   <img alt="Share of liked films found in the top 20: LLM taste match 1.4%, EASE 1.2%, bestseller list 0.6%, random guess 0.14%" src="showcase/niche_vs_ease-light.png">
 </picture>
 
-EASE is a standard recommender trained on about 20,000 people who rated both books and films. It puts 1.2% there. The method uses none of those people and is level with EASE or slightly ahead of it. The gap is small, and EASE could be tuned further (see the limits below).
+EASE is a standard recommender trained on about 20,000 people who rated both books and films. It puts 1.2% there. The method uses none of those people and is level with EASE or slightly ahead of it.
 
 ### 3. Films that sit close together in the representation space tend to have the same fans
 
